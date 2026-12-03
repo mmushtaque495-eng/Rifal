@@ -225,6 +225,16 @@ footer span {
     font-size: 26px;
   }
 }
+
+/* RIFAL bilingual learning tools */
+.tool-panel { background:#0d1729; border:1px solid var(--border); border-radius:16px; padding:20px; margin-top:18px; }
+.tool-panel label { display:block; color:var(--muted); margin:10px 0 5px; }
+.tool-panel input, .tool-panel select { width:100%; padding:12px; border-radius:9px; border:1px solid var(--border); background:#050816; color:var(--text); }
+.tool-panel button, .tool-btn { border:1px solid var(--cyan); color:var(--cyan); background:transparent; border-radius:10px; padding:10px 15px; cursor:pointer; margin:10px 8px 0 0; }
+.tool-panel button:hover, .tool-btn:hover { background:var(--cyan); color:#04101b; }
+.tool-result { color:var(--text); background:#07101e; border-left:3px solid var(--cyan); padding:12px; border-radius:8px; margin-top:12px; min-height:42px; }
+.word-big { font-size:26px; color:var(--cyan); font-weight:bold; }
+
 </style>
 </head>
 
@@ -235,6 +245,7 @@ footer span {
   <div>
     <a href="#home">Home</a>
     <a href="#academy">Learn</a>
+    <a href="#language">Languages</a>
     <a href="#tools">Tools</a>
     <a href="#about">About</a>
   </div>
@@ -330,6 +341,94 @@ footer span {
   </div>
 </section>
 
+
+<section class="container" id="language">
+  <h2 class="section-title">Hindi & English Learning Tools</h2>
+  <p class="section-desc">हिंदी में समझें और English में अभ्यास करें — Learn step by step in both languages.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🔤</div>
+      <h3>Word & Phrase Helper</h3>
+      <p>Common English words और वाक्यों का हिंदी अर्थ देखें।</p>
+      <div class="tool-panel">
+        <label for="phraseInput">English word or phrase / अंग्रेज़ी शब्द या वाक्य</label>
+        <input id="phraseInput" placeholder="Example: Good morning">
+        <button onclick="lookupPhrase()">Find Meaning / अर्थ देखें</button>
+        <div class="tool-result" id="phraseResult">यहाँ अर्थ दिखाई देगा।</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📅</div>
+      <h3>Daily 10 Words</h3>
+      <p>रोज़मर्रा के English शब्द, हिंदी अर्थ और उदाहरण।</p>
+      <div class="tool-panel">
+        <div class="word-big" id="dailyWord">Learn</div>
+        <div id="dailyMeaning">सीखना</div>
+        <p id="dailyExample">I learn English every day. — मैं हर दिन अंग्रेज़ी सीखता हूँ।</p>
+        <button onclick="nextWord()">Next Word / अगला शब्द</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📖</div>
+      <h3>Grammar Basics</h3>
+      <p>Sentence, Noun, Pronoun और Tense की शुरुआत।</p>
+      <div class="tool-panel">
+        <label for="grammarTopic">Choose a lesson / पाठ चुनें</label>
+        <select id="grammarTopic" onchange="showGrammar()">
+          <option value="sentence">Sentence / वाक्य</option>
+          <option value="noun">Noun / संज्ञा</option>
+          <option value="pronoun">Pronoun / सर्वनाम</option>
+          <option value="present">Simple Present Tense</option>
+        </select>
+        <div class="tool-result" id="grammarResult">A sentence is a group of words that gives complete meaning. — शब्दों का ऐसा समूह जिसका पूरा अर्थ निकले, वाक्य कहलाता है।</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧠</div>
+      <h3>English Quiz</h3>
+      <p>छोटे सवालों से अपनी जानकारी जाँचें।</p>
+      <div class="tool-panel">
+        <strong id="quizQuestion">“पानी” का English शब्द क्या है?</strong>
+        <div id="quizOptions"></div>
+        <div class="tool-result" id="quizResult">एक जवाब चुनें।</div>
+        <button onclick="nextQuestion()">Next Question / अगला सवाल</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎙️</div>
+      <h3>Speaking Practice</h3>
+      <p>English वाक्य सुनें और बोलने का अभ्यास करें।</p>
+      <div class="tool-panel">
+        <div class="word-big" id="speakLine">My name is Mushtaque.</div>
+        <p id="speakHindi">मेरा नाम मुश्ताक है।</p>
+        <button onclick="speakSentence()">Listen / सुनें</button>
+        <button onclick="nextSpeaking()">Next Sentence / अगला वाक्य</button>
+        <div class="tool-result">आपके फोन/ब्राउज़र में आवाज़ की सुविधा उपलब्ध होने पर वाक्य सुनाई देगा।</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📝</div>
+      <h3>Daily Practice</h3>
+      <p>आज का अभ्यास पूरा करें।</p>
+      <div class="tool-panel">
+        <ul>
+          <li>5 नए शब्द याद करें</li>
+          <li>3 English वाक्य बोलें</li>
+          <li>एक छोटा Quiz हल करें</li>
+        </ul>
+        <button onclick="document.getElementById('practiceDone').textContent='बहुत खूब! आज का अभ्यास पूरा हुआ। Great work!'">Mark Complete / पूरा करें</button>
+        <div class="tool-result" id="practiceDone">अभ्यास पूरा होने पर यहाँ संदेश आएगा।</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="container" id="tools">
   <h2 class="section-title">Learning Resources</h2>
   <p class="section-desc">Useful resources for ethical and legal learning.</p>
@@ -384,6 +483,87 @@ function toggleLesson(id) {
   const lesson = document.getElementById(id);
   lesson.classList.toggle("show");
 }
+
+const phraseBook = {
+  "hello":"नमस्ते", "good morning":"सुप्रभात", "good night":"शुभ रात्रि",
+  "thank you":"धन्यवाद", "please":"कृपया", "sorry":"माफ़ कीजिए",
+  "how are you":"आप कैसे हैं?", "i am fine":"मैं ठीक हूँ",
+  "what is your name":"आपका नाम क्या है?", "my name is":"मेरा नाम है",
+  "water":"पानी", "food":"खाना", "book":"किताब", "friend":"दोस्त",
+  "learn":"सीखना", "beautiful":"सुंदर", "school":"विद्यालय", "work":"काम"
+};
+function lookupPhrase() {
+  const q = document.getElementById('phraseInput').value.trim().toLowerCase();
+  const answer = phraseBook[q];
+  document.getElementById('phraseResult').textContent = answer
+    ? 'Meaning / अर्थ: ' + answer
+    : 'यह शब्द अभी इस छोटी शब्द-सूची में नहीं है। Try: hello, water, thank you, how are you.';
+}
+const dailyWords = [
+  ['Learn','सीखना','I learn English every day. — मैं हर दिन अंग्रेज़ी सीखता हूँ।'],
+  ['Book','किताब','This is my book. — यह मेरी किताब है।'],
+  ['Friend','दोस्त','He is my friend. — वह मेरा दोस्त है।'],
+  ['Water','पानी','Please give me water. — कृपया मुझे पानी दीजिए।'],
+  ['Beautiful','सुंदर','The flower is beautiful. — फूल सुंदर है।'],
+  ['Honest','ईमानदार','She is honest. — वह ईमानदार है।'],
+  ['Practice','अभ्यास','Practice makes us better. — अभ्यास हमें बेहतर बनाता है।'],
+  ['Family','परिवार','I love my family. — मैं अपने परिवार से प्यार करता हूँ।'],
+  ['Knowledge','ज्ञान','Knowledge is important. — ज्ञान महत्वपूर्ण है।'],
+  ['Success','सफलता','Work hard for success. — सफलता के लिए मेहनत करें।']
+];
+let wordIndex = 0;
+function showWord() {
+  const w = dailyWords[wordIndex % dailyWords.length];
+  document.getElementById('dailyWord').textContent = w[0];
+  document.getElementById('dailyMeaning').textContent = w[1];
+  document.getElementById('dailyExample').textContent = w[2];
+}
+function nextWord(){ wordIndex++; showWord(); }
+const grammar = {
+ sentence:'A sentence gives a complete meaning. — वाक्य से पूरा अर्थ निकलता है। Example: I am a student. — मैं विद्यार्थी हूँ।',
+ noun:'A noun is the name of a person, place, animal or thing. — व्यक्ति, स्थान, जानवर या वस्तु के नाम को संज्ञा कहते हैं। Example: Ali, Delhi, book.',
+ pronoun:'A pronoun is used instead of a noun. — संज्ञा के स्थान पर आने वाला शब्द सर्वनाम है। Example: he, she, it, they.',
+ present:'Use the simple present for habits and facts. — आदत और सामान्य सत्य के लिए Simple Present का प्रयोग होता है। Example: I go to school. — मैं स्कूल जाता हूँ।'
+};
+function showGrammar(){ document.getElementById('grammarResult').textContent = grammar[document.getElementById('grammarTopic').value]; }
+const quiz = [
+  {q:'“पानी” का English शब्द क्या है?',o:['Water','Book','Food'],a:0},
+  {q:'“किताब” का English शब्द क्या है?',o:['Friend','Book','School'],a:1},
+  {q:'“धन्यवाद” का English क्या है?',o:['Sorry','Please','Thank you'],a:2},
+  {q:'“मैं ठीक हूँ” का English क्या है?',o:['I am fine','Good night','Come here'],a:0}
+];
+let quizIndex=0;
+function showQuestion(){
+  const q=quiz[quizIndex%quiz.length];
+  document.getElementById('quizQuestion').textContent=q.q;
+  document.getElementById('quizOptions').innerHTML='';
+  q.o.forEach((option,i)=>{
+    const b=document.createElement('button'); b.textContent=option;
+    b.onclick=()=>{document.getElementById('quizResult').textContent=i===q.a?'Correct! सही जवाब।':'Try again. फिर कोशिश करें।';};
+    document.getElementById('quizOptions').appendChild(b);
+  });
+  document.getElementById('quizResult').textContent='एक जवाब चुनें।';
+}
+function nextQuestion(){quizIndex++;showQuestion();}
+const speaking=[
+  ['My name is Mushtaque.','मेरा नाम मुश्ताक है।'],
+  ['How are you today?','आज आप कैसे हैं?'],
+  ['I want to learn English.','मैं अंग्रेज़ी सीखना चाहता हूँ।'],
+  ['Thank you very much.','आपका बहुत धन्यवाद।']
+];
+let speakingIndex=0;
+function speakSentence(){
+  if(!('speechSynthesis' in window)){alert('इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है।');return;}
+  const utterance=new SpeechSynthesisUtterance(speaking[speakingIndex][0]);
+  utterance.lang='en-IN'; window.speechSynthesis.speak(utterance);
+}
+function nextSpeaking(){
+  speakingIndex=(speakingIndex+1)%speaking.length;
+  document.getElementById('speakLine').textContent=speaking[speakingIndex][0];
+  document.getElementById('speakHindi').textContent=speaking[speakingIndex][1];
+}
+showWord(); showGrammar(); showQuestion();
+
 </script>
 
 </body>
