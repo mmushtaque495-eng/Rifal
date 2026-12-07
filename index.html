@@ -235,6 +235,13 @@ footer span {
 .tool-result { color:var(--text); background:#07101e; border-left:3px solid var(--cyan); padding:12px; border-radius:8px; margin-top:12px; min-height:42px; }
 .word-big { font-size:26px; color:var(--cyan); font-weight:bold; }
 
+
+.kids-card{background:linear-gradient(145deg,#12233b,#0a1527);border:1px solid rgba(255,211,92,.28);border-radius:18px;padding:22px}
+.kids-card h3{color:#ffd35c}
+.kids-card button{border:1px solid #ffd35c;color:#ffd35c;background:transparent;border-radius:10px;padding:10px 14px;cursor:pointer;margin:8px 6px 0 0}
+.kids-card button:hover{background:#ffd35c;color:#172033}
+.kids-result{background:#07101e;border-left:3px solid #ffd35c;padding:12px;border-radius:8px;margin-top:12px;min-height:42px}
+
 </style>
 </head>
 
@@ -246,6 +253,7 @@ footer span {
     <a href="#home">Home</a>
     <a href="#academy">Learn</a>
     <a href="#language">Languages</a>
+    <a href="#kids">Kids</a>
     <a href="#tools">Tools</a>
     <a href="#about">About</a>
   </div>
@@ -429,6 +437,21 @@ footer span {
   </div>
 </section>
 
+
+<section class="container" id="kids">
+<h2 class="section-title">Kids Learning Corner</h2>
+<p class="section-desc">बच्चों के लिए आसान और मज़ेदार पढ़ाई — Learn with fun!</p>
+<div class="grid">
+<div class="kids-card"><div class="emoji">🔠</div><h3>ABC & Alphabet</h3><p>अंग्रेज़ी के अक्षर और उदाहरण सीखें।</p><div class="tool-panel"><div class="word-big" id="kidLetter">A a</div><div id="kidLetterMeaning">A for Apple — सेब</div><button onclick="nextKidLetter()">Next Letter / अगला अक्षर</button></div></div>
+<div class="kids-card"><div class="emoji">🔢</div><h3>Numbers 1–20</h3><p>गिनती हिंदी और English में सीखें।</p><div class="tool-panel"><div class="word-big" id="kidNumber">1 — One</div><div id="kidNumberHindi">एक</div><button onclick="nextKidNumber()">Next Number / अगली गिनती</button></div></div>
+<div class="kids-card"><div class="emoji">🎨</div><h3>Colors / रंग</h3><p>रंगों के नाम सीखें।</p><div class="tool-panel"><div class="word-big" id="kidColor">Red — लाल</div><div id="kidColorExample">An apple can be red. — सेब लाल हो सकता है।</div><button onclick="nextKidColor()">Next Color / अगला रंग</button></div></div>
+<div class="kids-card"><div class="emoji">🐘</div><h3>Animals / जानवर</h3><p>जानवरों के नाम और वाक्य सीखें।</p><div class="tool-panel"><div class="word-big" id="kidAnimal">Cat — बिल्ली</div><div id="kidAnimalSentence">A cat is an animal. — बिल्ली एक जानवर है।</div><button onclick="nextKidAnimal()">Next Animal / अगला जानवर</button></div></div>
+<div class="kids-card"><div class="emoji">📐</div><h3>Shapes / आकार</h3><p>आसान आकारों के नाम सीखें।</p><div class="tool-panel"><div class="word-big" id="kidShape">Circle — गोला</div><div id="kidShapeExample">A coin is round. — सिक्का गोल होता है।</div><button onclick="nextKidShape()">Next Shape / अगला आकार</button></div></div>
+<div class="kids-card"><div class="emoji">⭐</div><h3>Kids Quiz</h3><p>आसान सवालों के जवाब दें।</p><div class="tool-panel"><strong id="kidQuizQuestion">A for क्या होता है?</strong><div id="kidQuizOptions"></div><div class="kids-result" id="kidQuizResult">सही जवाब चुनें।</div><button onclick="nextKidQuiz()">Next Question / अगला सवाल</button></div></div>
+</div>
+<p class="section-desc">माता-पिता या शिक्षक बच्चों के साथ अभ्यास कराएँ। यह शुरुआती अभ्यास है, पूरी पाठ्यपुस्तक का विकल्प नहीं।</p>
+</section>
+
 <section class="container" id="tools">
   <h2 class="section-title">Learning Resources</h2>
   <p class="section-desc">Useful resources for ethical and legal learning.</p>
@@ -564,7 +587,23 @@ function nextSpeaking(){
 }
 showWord(); showGrammar(); showQuestion();
 
+
+const kidLetters=[['A a','A for Apple — सेब'],['B b','B for Ball — गेंद'],['C c','C for Cat — बिल्ली'],['D d','D for Dog — कुत्ता'],['E e','E for Elephant — हाथी'],['F f','F for Fish — मछली'],['G g','G for Grapes — अंगूर'],['H h','H for Hen — मुर्गी'],['I i','I for Ice cream — आइसक्रीम'],['J j','J for Jug — जग'],['K k','K for Kite — पतंग'],['L l','L for Lion — शेर'],['M m','M for Mango — आम'],['N n','N for Nest — घोंसला'],['O o','O for Orange — संतरा'],['P p','P for Parrot — तोता'],['Q q','Q for Queen — रानी'],['R r','R for Rabbit — खरगोश'],['S s','S for Sun — सूरज'],['T t','T for Tiger — बाघ'],['U u','U for Umbrella — छाता'],['V v','V for Van — वैन'],['W w','W for Watch — घड़ी'],['X x','X for Xylophone — वाद्य यंत्र'],['Y y','Y for Yak — याक'],['Z z','Z for Zebra — ज़ेब्रा']];
+let kli=0;function nextKidLetter(){kli=(kli+1)%kidLetters.length;document.getElementById('kidLetter').textContent=kidLetters[kli][0];document.getElementById('kidLetterMeaning').textContent=kidLetters[kli][1];}
+const kidNumbers=[['1 — One','एक'],['2 — Two','दो'],['3 — Three','तीन'],['4 — Four','चार'],['5 — Five','पाँच'],['6 — Six','छह'],['7 — Seven','सात'],['8 — Eight','आठ'],['9 — Nine','नौ'],['10 — Ten','दस'],['11 — Eleven','ग्यारह'],['12 — Twelve','बारह'],['13 — Thirteen','तेरह'],['14 — Fourteen','चौदह'],['15 — Fifteen','पंद्रह'],['16 — Sixteen','सोलह'],['17 — Seventeen','सत्रह'],['18 — Eighteen','अठारह'],['19 — Nineteen','उन्नीस'],['20 — Twenty','बीस']];
+let kni=0;function nextKidNumber(){kni=(kni+1)%kidNumbers.length;document.getElementById('kidNumber').textContent=kidNumbers[kni][0];document.getElementById('kidNumberHindi').textContent=kidNumbers[kni][1];}
+const kidColors=[['Red — लाल','An apple can be red. — सेब लाल हो सकता है।'],['Blue — नीला','The sky looks blue. — आसमान नीला दिखता है।'],['Green — हरा','Leaves are often green. — पत्तियाँ अक्सर हरी होती हैं।'],['Yellow — पीला','A yellow flower. — एक पीला फूल।'],['Black — काला','A black cat. — एक काली बिल्ली।'],['White — सफेद','Milk is white. — दूध सफेद होता है।'],['Orange — नारंगी','An orange is a fruit. — संतरा एक फल है।'],['Pink — गुलाबी','A pink flower. — एक गुलाबी फूल।']];
+let kci=0;function nextKidColor(){kci=(kci+1)%kidColors.length;document.getElementById('kidColor').textContent=kidColors[kci][0];document.getElementById('kidColorExample').textContent=kidColors[kci][1];}
+const kidAnimals=[['Cat — बिल्ली','A cat is an animal. — बिल्ली एक जानवर है।'],['Dog — कुत्ता','A dog can bark. — कुत्ता भौंक सकता है।'],['Cow — गाय','A cow gives milk. — गाय दूध देती है।'],['Lion — शेर','A lion is a wild animal. — शेर जंगली जानवर है।'],['Elephant — हाथी','An elephant is big. — हाथी बड़ा होता है।'],['Bird — पक्षी','A bird can fly. — पक्षी उड़ सकता है।'],['Fish — मछली','A fish lives in water. — मछली पानी में रहती है।']];
+let kai=0;function nextKidAnimal(){kai=(kai+1)%kidAnimals.length;document.getElementById('kidAnimal').textContent=kidAnimals[kai][0];document.getElementById('kidAnimalSentence').textContent=kidAnimals[kai][1];}
+const kidShapes=[['Circle — गोला','A coin is round. — सिक्का गोल होता है।'],['Square — वर्ग','A square has four equal sides. — वर्ग की चार बराबर भुजाएँ होती हैं।'],['Triangle — त्रिभुज','A triangle has three sides. — त्रिभुज की तीन भुजाएँ होती हैं।'],['Rectangle — आयत','A rectangle has four sides. — आयत की चार भुजाएँ होती हैं।'],['Star — तारा','A star shines in the sky. — तारा आसमान में चमकता है।']];
+let ksi=0;function nextKidShape(){ksi=(ksi+1)%kidShapes.length;document.getElementById('kidShape').textContent=kidShapes[ksi][0];document.getElementById('kidShapeExample').textContent=kidShapes[ksi][1];}
+const kidQuiz=[{q:'A for क्या होता है?',o:['Apple','Ball','Cat'],a:0},{q:'“दो” को English में क्या कहते हैं?',o:['One','Two','Three'],a:1},{q:'“लाल” का English क्या है?',o:['Blue','Green','Red'],a:2},{q:'कुत्ता को English में क्या कहते हैं?',o:['Dog','Cat','Cow'],a:0},{q:'Triangle की कितनी sides होती हैं?',o:['Two','Three','Four'],a:1}];
+let kqi=0;function showKidQuiz(){const q=kidQuiz[kqi%kidQuiz.length];document.getElementById('kidQuizQuestion').textContent=q.q;const w=document.getElementById('kidQuizOptions');w.innerHTML='';q.o.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{document.getElementById('kidQuizResult').textContent=i===q.a?'बहुत खूब! सही जवाब। Great job!':'कोशिश जारी रखें। Try again!';};w.appendChild(b);});document.getElementById('kidQuizResult').textContent='सही जवाब चुनें।';}
+function nextKidQuiz(){kqi++;showKidQuiz();}showKidQuiz();
+
 </script>
 
 </body>
 </html>
+
